@@ -1,7 +1,7 @@
 {
   "name": "cv-pakistan",
   "productName": "CV Pakistan",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Free, offline, open-source CV / resume builder for Pakistani job seekers. ATS-friendly templates, government (FPSC/PPSC) and Gulf formats, export to PDF, Word (DOCX), PNG, HTML, Markdown, TXT and JSON Resume. Runs on Web, macOS, Windows, Linux and Android.",
   "keywords": [
     "cv-maker",
