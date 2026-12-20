@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CV Pakistan — Free Professional CV Maker for Jobs in Pakistan (ATS, PDF, Word)</title>
+  <meta name="description" content="Make a professional, ATS-friendly CV for jobs in Pakistan in minutes. Free and offline. Government (FPSC/PPSC), private sector and Gulf formats. Export PDF, Word (DOCX), PNG and more." />
+  <meta name="keywords" content="CV maker Pakistan, resume builder Pakistan, CV format Pakistan, FPSC CV, PPSC CV, ATS CV, Rozee CV, CV template PDF, CV in Word, fresh graduate CV Pakistan, Gulf CV format" />
+  <meta name="theme-color" content="#01411C" />
+  <meta property="og:title" content="CV Pakistan — Free Professional CV Maker" />
+  <meta property="og:description" content="ATS-friendly CVs for Pakistani job seekers. Offline, private, open source. PDF, DOCX, PNG, JSON Resume." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./fonts/fonts.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"CV Pakistan","applicationCategory":"BusinessApplication","operatingSystem":"Web, macOS, Windows, Linux, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"description":"Free offline CV maker for jobs in Pakistan with ATS-friendly templates and PDF/DOCX export."}
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./favicon.svg" alt="" class="brand-mark" width="30" height="30" />
+        <div class="brand-text"><strong>CV Pakistan</strong><span>Professional CV maker</span></div>
+      </div>
+      <div class="cv-switch">
+        <select id="cvSelect" aria-label="Choose CV"></select>
+        <button class="icon-btn" id="cvMenuBtn" title="Manage CVs" aria-haspopup="true">⋯</button>
+        <div class="menu" id="cvMenu" hidden>
+          <button data-act="new">＋ New blank CV</button>
+          <button data-act="duplicate">⧉ Duplicate this CV</button>
+          <button data-act="rename">✎ Rename</button>
+          <div class="menu-sep"></div>
+          <button data-act="sample-software">Load sample: Software Engineer</button>
+          <button data-act="sample-banking">Load sample: Banking</button>
+          <button data-act="sample-fresher">Load sample: Fresh Graduate</button>
+          <div class="menu-sep"></div>
+          <button data-act="import">⇪ Import JSON / JSON Resume</button>
+          <button data-act="delete" class="danger">🗑 Delete this CV</button>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" title="Toggle dark mode">🌙</button>
+        <button class="btn primary" id="exportBtn">⬇ Export</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="editor" id="editor">
+        <nav class="steps" id="steps" role="tablist"></nav>
+        <div class="panel" id="panel"></div>
+      </aside>
+      <section class="preview-wrap" id="previewWrap">
+        <div class="preview-toolbar">
+          <div class="tpl-quick" id="tplQuick"></div>
+          <div class="zoom">
+            <span id="pageInfo" class="muted"></span>
+            <button class="icon-btn" id="zoomOut" title="Zoom out">−</button>
+            <button class="icon-btn" id="zoomFit" title="Fit">Fit</button>
+            <button class="icon-btn" id="zoomIn" title="Zoom in">＋</button>
+          </div>
+        </div>
+        <div class="preview-scroll" id="previewScroll">
+          <div class="preview-stage" id="previewStage"><iframe id="preview" title="CV preview"></iframe></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="mobile-tabs">
+      <button data-view="edit" class="active">✎ Edit</button>
+      <button data-view="preview">👁 Preview</button>
+      <button data-view="export">⬇ Export</button>
+    </nav>
+  </div>
+
+  <dialog id="exportDlg" class="dlg">
+    <form method="dialog" class="dlg-inner">
+      <header><h2>Export your CV</h2><button class="icon-btn" value="close" aria-label="Close">✕</button></header>
+      <p class="muted">Every format is generated on your device — nothing is uploaded.</p>
+      <div class="export-grid" id="exportGrid"></div>
+      <p class="hint">Tip: send the <b>designed PDF</b> to people, and use the <b>ATS PDF</b> or <b>Word</b> file when uploading to portals like Rozee.pk, LinkedIn or company career sites.</p>
+    </form>
+  </dialog>
+
+  <input type="file" id="importFile" accept=".json,application/json" hidden />
+  <input type="file" id="photoFile" accept="image/*" hidden />
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

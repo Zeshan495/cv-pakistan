@@ -1,0 +1,127 @@
+{
+  "name": "cv-pakistan",
+  "productName": "CV Pakistan",
+  "version": "1.0.0",
+  "description": "Free, offline, open-source CV / resume builder for Pakistani job seekers. ATS-friendly templates, government (FPSC/PPSC) and Gulf formats, export to PDF, Word (DOCX), PNG, HTML, Markdown, TXT and JSON Resume. Runs on Web, macOS, Windows, Linux and Android.",
+  "keywords": [
+    "cv-maker",
+    "resume-builder",
+    "cv-builder",
+    "pakistan",
+    "pakistan-jobs",
+    "ats-resume",
+    "rozee",
+    "fpsc",
+    "ppsc",
+    "cv-template",
+    "resume-template",
+    "pdf",
+    "docx",
+    "json-resume",
+    "electron",
+    "capacitor",
+    "android",
+    "macos",
+    "offline-first",
+    "privacy"
+  ],
+  "homepage": "https://github.com/Zeshan495/cv-pakistan#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zeshan495/cv-pakistan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zeshan495/cv-pakistan/issues"
+  },
+  "license": "MIT",
+  "author": "CV Pakistan contributors",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "electron:dev": "vite build && electron .",
+    "electron:build": "vite build && electron-builder",
+    "dist:mac": "vite build && electron-builder --mac",
+    "dist:win": "vite build && electron-builder --win",
+    "dist:linux": "vite build && electron-builder --linux",
+    "android:sync": "vite build && npx cap sync android",
+    "android:open": "npx cap open android",
+    "android:apk": "vite build && npx cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/share": "^7.0.0",
+    "docx": "^9.0.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^2.5.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/lato": "^5.3.1",
+    "@fontsource/merriweather": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/open-sans": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@fontsource/roboto": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "vite": "^6.0.0"
+  },
+  "build": {
+    "appId": "pk.cvpakistan.app",
+    "productName": "CV Pakistan",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "icon": "assets/icon.png"
+    },
+    "publish": null
+  }
+}
