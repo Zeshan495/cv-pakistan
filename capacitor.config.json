@@ -1,0 +1,8 @@
+{
+  "appId": "pk.cvpakistan.app",
+  "appName": "CV Pakistan",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#0B1F17"
+  }
+}
