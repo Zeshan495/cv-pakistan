@@ -34,7 +34,11 @@
     "url": "https://github.com/Zeshan495/cv-pakistan/issues"
   },
   "license": "MIT",
-  "author": "CV Pakistan contributors",
+  "author": {
+    "name": "Zeshan Haider",
+    "email": "Zeshan495@users.noreply.github.com",
+    "url": "https://github.com/Zeshan495"
+  },
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
@@ -120,7 +124,8 @@
         "deb"
       ],
       "category": "Office",
-      "icon": "assets/icon.png"
+      "icon": "assets/icon.png",
+      "maintainer": "Zeshan Haider <Zeshan495@users.noreply.github.com>"
     },
     "publish": null
   }

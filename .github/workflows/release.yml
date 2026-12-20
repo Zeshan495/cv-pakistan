@@ -49,7 +49,6 @@ jobs:
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
-      - uses: android-actions/setup-android@v3
       - run: npm ci
       - run: npx vite build && npx cap sync android
       - name: Build debug APK (installable, unsigned for Play Store)
